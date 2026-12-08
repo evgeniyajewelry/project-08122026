@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <title>До Нового року</title>
+  <style>
+    :root { color-scheme: dark; --ink:#f5f1e8; --muted:#aeb6c6; --gold:#f5ca78; --line:rgba(255,255,255,.14); }
+    * { box-sizing:border-box }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; color:var(--ink); font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background:radial-gradient(ellipse at 50% 0%,#27334b 0%,#171e2c 42%,#101522 78%); }
+    main { width:min(100%,760px); text-align:center; }
+    .eyebrow { display:inline-flex; align-items:center; gap:10px; color:var(--gold); font-size:.78rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; }
+    .spark { width:7px; height:7px; border-radius:50%; background:var(--gold); box-shadow:0 0 16px var(--gold); }
+    h1 { margin:25px 0 10px; font-family:Georgia, "Times New Roman", serif; font-weight:400; font-size:clamp(2.6rem,8vw,5.4rem); letter-spacing:-.045em; }
+    .subtitle { margin:0 0 48px; color:var(--muted); font-size:clamp(1rem,2.5vw,1.15rem); }
+    .timer { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(10px,3vw,22px); }
+    .unit { padding:clamp(20px,5vw,36px) 8px 24px; border:1px solid var(--line); border-radius:20px; background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025)); box-shadow:0 18px 55px rgba(0,0,0,.16); }
+    .number { display:block; font-variant-numeric:tabular-nums; font-size:clamp(3rem,11vw,6.8rem); font-weight:300; line-height:1; letter-spacing:-.07em; }
+    .label { display:block; margin-top:16px; color:var(--muted); font-size:.78rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+    footer { margin-top:38px; color:#7f899c; font-size:.85rem; }
+    @media(max-width:480px) { .subtitle { margin-bottom:32px } .unit { border-radius:15px } .label { letter-spacing:.12em; font-size:.68rem } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><span class="spark"></span> Зворотний відлік</div>
+    <h1>До Нового року</h1>
+    <p class="subtitle">Нехай попереду буде більше світла й приводів радіти.</p>
+    <section class="timer" aria-label="Час до Нового року">
+      <div class="unit"><span class="number" id="hours">00</span><span class="label">Годин</span></div>
+      <div class="unit"><span class="number" id="minutes">00</span><span class="label">Хвилин</span></div>
+      <div class="unit"><span class="number" id="seconds">00</span><span class="label">Секунд</span></div>
+    </section>
+    <footer id="date"></footer>
+  </main>
+  <script>
+    const pad = value => String(value).padStart(2, "0");
+    function updateCountdown() {
+      const now = new Date();
+      const newYear = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+      const remaining = Math.max(0, Math.floor((newYear - now) / 1000));
+      document.getElementById("hours").textContent = pad(Math.floor(remaining / 3600));
+      document.getElementById("minutes").textContent = pad(Math.floor((remaining % 3600) / 60));
+      document.getElementById("seconds").textContent = pad(remaining % 60);
+      document.getElementById("date").textContent = "До 1 січня " + newYear.getFullYear() + " року · за вашим місцевим часом";
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
