@@ -1,182 +1,176 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uk">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101a31">
-  <meta name="description" content="Праздничный обратный отсчёт до Нового года.">
-  <title>До Нового года — обратный отсчёт</title>
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Зворотний відлік до Нового року — дивіться, скільки годин, хвилин і секунд залишилося до 2027 року.">
+  <title>До Нового року — зворотний відлік</title>
   <style>
     :root {
       color-scheme: dark;
-      --cream: #fff8e8;
-      --muted: #d3d7e3;
-      --gold: #ffd78b;
-      --red: #ef7b69;
-      --green: #8ed3ad;
+      --paper: #f6f7fb;
+      --muted: #9da8bd;
+      --line: rgba(218, 228, 255, .13);
+      --mint: #91f5d1;
+      --lavender: #c2b7ff;
     }
     * { box-sizing: border-box; }
     html { min-width: 320px; min-height: 100%; }
     body {
-      position: relative;
       min-height: 100vh;
       margin: 0;
-      overflow-x: hidden;
-      color: var(--cream);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 28px;
+      color: var(--paper);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
-        radial-gradient(ellipse at 50% 5%, rgba(76, 111, 158, .55), transparent 45%),
-        linear-gradient(180deg, #15233d 0%, #1c2b43 55%, #344359 100%);
+        radial-gradient(ellipse at 50% 110%, rgba(78, 91, 177, .28), transparent 48%),
+        radial-gradient(ellipse at 12% 12%, rgba(50, 131, 139, .15), transparent 34%),
+        #090d18;
     }
-    .snow {
+    body::before, body::after {
       position: fixed;
-      z-index: 4;
-      inset: -120px 0 0;
-      pointer-events: none;
-      opacity: .7;
-      background-image:
-        radial-gradient(2px 2px at 30px 40px, #fff 98%, transparent),
-        radial-gradient(1.5px 1.5px at 130px 170px, #fff 98%, transparent),
-        radial-gradient(2px 2px at 250px 90px, #fff 98%, transparent),
-        radial-gradient(1px 1px at 360px 210px, #fff 98%, transparent),
-        radial-gradient(2px 2px at 470px 35px, #fff 98%, transparent),
-        radial-gradient(1.5px 1.5px at 590px 150px, #fff 98%, transparent);
-      background-size: 620px 260px;
-      animation: snowfall 18s linear infinite;
-    }
-    .snow.second {
-      opacity: .38;
-      background-size: 430px 190px;
-      transform: translateX(45px);
-      animation-duration: 26s;
-    }
-    .garland {
-      position: absolute;
-      z-index: 2;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 90px;
+      z-index: 0;
+      content: "";
+      width: 380px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(177, 198, 255, .075);
+      border-radius: 50%;
       pointer-events: none;
     }
-    .garland path { fill: none; stroke: rgba(24, 48, 46, .85); stroke-width: 4; }
-    .bulb { filter: drop-shadow(0 0 8px currentColor); }
-    .page {
+    body::before { top: -225px; right: -90px; box-shadow: 0 0 0 44px rgba(177,198,255,.018), 0 0 0 88px rgba(177,198,255,.012); }
+    body::after { bottom: -280px; left: -130px; width: 500px; box-shadow: 0 0 0 54px rgba(145,245,209,.015); }
+    .shell { position: relative; z-index: 1; width: min(100%, 880px); }
+    .panel {
       position: relative;
-      z-index: 1;
-      display: flex;
-      min-height: 100vh;
-      flex-direction: column;
-      align-items: center;
-      padding: clamp(72px, 10vh, 105px) 22px 0;
-    }
-    .hero {
-      z-index: 2;
-      width: min(100%, 840px);
+      overflow: hidden;
+      padding: clamp(34px, 7vw, 76px);
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      background: linear-gradient(145deg, rgba(26, 34, 54, .88), rgba(15, 20, 34, .88));
+      box-shadow: 0 35px 100px rgba(0, 0, 0, .45), inset 0 1px rgba(255, 255, 255, .045);
       text-align: center;
+      backdrop-filter: blur(18px);
     }
-    .eyebrow {
+    .panel::before {
+      position: absolute;
+      top: -210px;
+      left: 50%;
+      width: 570px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(126, 124, 235, .2), transparent 68%);
+      content: "";
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .content { position: relative; }
+    .topline {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 9px 14px;
-      border: 1px solid rgba(255, 238, 207, .24);
-      border-radius: 999px;
-      background: rgba(13, 24, 42, .36);
-      color: #ffe4b1;
-      font-size: .68rem;
-      font-weight: 750;
-      letter-spacing: .19em;
+      gap: 10px;
+      margin: 0;
+      color: var(--mint);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .24em;
       text-transform: uppercase;
-      backdrop-filter: blur(10px);
     }
-    .eyebrow span { color: #ffcc67; font-size: .9rem; }
+    .status {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 13px rgba(145, 245, 209, .85);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
     h1 {
-      margin: 20px 0 10px;
+      margin: 24px 0 12px;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-size: clamp(3.4rem, 9vw, 6.3rem);
       font-weight: 400;
       letter-spacing: -.065em;
-      line-height: .94;
-      text-shadow: 0 4px 24px rgba(9, 14, 24, .35);
+      line-height: .98;
     }
-    h1 em {
+    h1 span {
       display: block;
-      margin-top: 12px;
-      color: #ffdda1;
-      font-size: .59em;
-      font-style: normal;
-      letter-spacing: .03em;
+      margin-top: 8px;
+      color: transparent;
+      background: linear-gradient(100deg, var(--mint), #d0c8ff 75%);
+      background-clip: text;
+      -webkit-background-clip: text;
     }
-    .subtitle {
-      margin: 18px 0 28px;
-      color: #e1e5ee;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1rem, 2.5vw, 1.25rem);
-      font-style: italic;
-      text-shadow: 0 2px 14px rgba(9, 14, 24, .4);
+    .intro {
+      margin: 22px auto 46px;
+      color: var(--muted);
+      font-size: clamp(.98rem, 2.1vw, 1.1rem);
+      line-height: 1.65;
     }
     .timer {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(9px, 2vw, 16px);
-      width: min(100%, 660px);
-      margin: 0 auto;
+      gap: clamp(10px, 2.4vw, 20px);
     }
     .unit {
-      padding: clamp(17px, 3vw, 25px) 8px 19px;
-      border: 1px solid rgba(255, 241, 217, .29);
-      border-radius: 18px;
-      background: linear-gradient(150deg, rgba(255, 249, 235, .18), rgba(22, 34, 53, .42));
-      box-shadow: 0 12px 36px rgba(9, 16, 27, .2), inset 0 1px rgba(255,255,255,.13);
-      backdrop-filter: blur(12px);
+      min-width: 0;
+      padding: clamp(20px, 4vw, 30px) 10px 24px;
+      border: 1px solid rgba(222, 231, 255, .12);
+      border-radius: 20px;
+      background: linear-gradient(160deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
+      box-shadow: inset 0 1px rgba(255,255,255,.055), 0 12px 36px rgba(0,0,0,.12);
     }
     .number {
       display: block;
-      color: #fff9ed;
-      font-size: clamp(2.8rem, 9vw, 5.1rem);
+      color: #fbfcff;
+      font-size: clamp(2.8rem, 10vw, 5.7rem);
       font-weight: 350;
       font-variant-numeric: tabular-nums;
       letter-spacing: -.075em;
       line-height: 1;
-      text-shadow: 0 0 25px rgba(255, 218, 157, .3);
+      text-shadow: 0 0 34px rgba(187, 192, 255, .18);
     }
     .label {
       display: block;
-      margin-top: 11px;
-      color: #f2dfc6;
-      font-size: .64rem;
-      font-weight: 750;
+      margin-top: 15px;
+      color: #aab5cb;
+      font-size: .7rem;
+      font-weight: 700;
       letter-spacing: .2em;
       text-transform: uppercase;
     }
-    .date {
-      margin: 18px 0 0;
-      color: rgba(245, 240, 231, .74);
-      font-size: .77rem;
-      letter-spacing: .04em;
+    .note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin: 30px 0 0;
+      color: #7e8ba5;
+      font-size: .8rem;
+      letter-spacing: .02em;
     }
-    .scene {
-      position: relative;
-      z-index: 1;
-      width: min(100%, 1200px);
-      margin: -4px auto 0;
-      line-height: 0;
-      filter: drop-shadow(0 18px 24px rgba(6, 12, 19, .23));
+    .note::before {
+      width: 15px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--lavender));
+      content: "";
     }
-    .house { display: block; width: 100%; height: auto; }
-    .snowbank { position: absolute; z-index: 1; right: -8vw; bottom: -2px; left: -8vw; height: 17%; border-radius: 50% 50% 0 0 / 34% 34% 0 0; background: linear-gradient(180deg, #f4f6f4, #d9e2e6); }
-    @keyframes snowfall { to { background-position: 30px 260px, -40px 190px, 25px 260px, -20px 210px, 35px 260px, -10px 190px; } }
-    @media (max-width: 620px) {
-      .page { padding: 82px 15px 0; }
-      .garland { height: 62px; }
-      .eyebrow { padding: 8px 11px; font-size: .58rem; letter-spacing: .14em; }
-      h1 { margin-top: 18px; }
-      .subtitle { margin: 15px 0 22px; }
-      .unit { padding: 17px 3px 15px; border-radius: 14px; }
-      .label { font-size: .55rem; letter-spacing: .12em; }
-      .date { margin-top: 14px; font-size: .68rem; }
-      .scene { width: 142%; max-width: none; margin: 18px 0 0; transform: translateX(-15%); }
+    .note::after {
+      width: 15px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--lavender), transparent);
+      content: "";
+    }
+    @keyframes pulse { 50% { opacity: .55; box-shadow: 0 0 5px rgba(145,245,209,.45); } }
+    @media (max-width: 560px) {
+      body { padding: 16px; }
+      .panel { padding: 40px 18px 32px; border-radius: 24px; }
+      .intro { margin: 18px auto 32px; }
+      .unit { padding: 22px 4px 19px; border-radius: 15px; }
+      .label { margin-top: 12px; font-size: .6rem; letter-spacing: .13em; }
+      .note { margin-top: 24px; font-size: .72rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
@@ -184,107 +178,32 @@
   </style>
 </head>
 <body>
-  <div class="snow" aria-hidden="true"></div><div class="snow second" aria-hidden="true"></div>
-  <svg class="garland" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M-10 4 C250 110 420 -15 710 40 S1110 100 1450 2"/>
-    <circle class="bulb" cx="95" cy="39" r="5" fill="#ffd56d" style="color:#ffd56d"/>
-    <circle class="bulb" cx="230" cy="64" r="5" fill="#ed796c" style="color:#ed796c"/>
-    <circle class="bulb" cx="380" cy="52" r="5" fill="#a7e0b4" style="color:#a7e0b4"/>
-    <circle class="bulb" cx="540" cy="35" r="5" fill="#ffd56d" style="color:#ffd56d"/>
-    <circle class="bulb" cx="710" cy="40" r="5" fill="#ed796c" style="color:#ed796c"/>
-    <circle class="bulb" cx="875" cy="58" r="5" fill="#a7e0b4" style="color:#a7e0b4"/>
-    <circle class="bulb" cx="1045" cy="62" r="5" fill="#ffd56d" style="color:#ffd56d"/>
-    <circle class="bulb" cx="1210" cy="39" r="5" fill="#ed796c" style="color:#ed796c"/>
-    <circle class="bulb" cx="1360" cy="17" r="5" fill="#a7e0b4" style="color:#a7e0b4"/>
-  </svg>
-  <main class="page">
-    <section class="hero" aria-labelledby="title">
-      <div class="eyebrow"><span aria-hidden="true">✦</span> Самое волшебное время года</div>
-      <h1 id="title">До Нового года<em id="year">2027</em></h1>
-      <p class="subtitle">Большие каникулы начинаются с обратного отсчёта</p>
-      <div class="timer" role="timer" aria-label="Осталось до Нового года">
-        <div class="unit"><span class="number" id="hours">000</span><span class="label">Часов</span></div>
-        <div class="unit"><span class="number" id="minutes">00</span><span class="label">Минут</span></div>
-        <div class="unit"><span class="number" id="seconds">00</span><span class="label">Секунд</span></div>
+  <main class="shell">
+    <section class="panel" aria-labelledby="title">
+      <div class="content">
+        <p class="topline"><span class="status" aria-hidden="true"></span> Час готувати бажання</p>
+        <h1 id="title">До Нового року<span id="year">2027</span></h1>
+        <p class="intro">Попереду — нова глава, теплі зустрічі<br class="desktop-break"> і маленькі дива.</p>
+        <div class="timer" role="timer" aria-label="Залишилося до Нового року">
+          <div class="unit"><span class="number" id="hours">000</span><span class="label">Годин</span></div>
+          <div class="unit"><span class="number" id="minutes">00</span><span class="label">Хвилин</span></div>
+          <div class="unit"><span class="number" id="seconds">00</span><span class="label">Секунд</span></div>
+        </div>
+        <p class="note" id="date">За вашим місцевим часом</p>
       </div>
-      <p class="date" id="date">До 1 января · по вашему местному времени</p>
     </section>
-    <div class="scene" aria-hidden="true">
-      <svg class="house" viewBox="0 0 1200 500" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c96d55"/><stop offset="1" stop-color="#884339"/></linearGradient>
-          <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#46566b"/><stop offset="1" stop-color="#273649"/></linearGradient>
-          <linearGradient id="window" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe8a6"/><stop offset="1" stop-color="#e99e52"/></linearGradient>
-          <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce7ed"/></linearGradient>
-          <filter id="glow"><feGaussianBlur stdDeviation="13"/></filter>
-        </defs>
-        <ellipse cx="600" cy="416" rx="500" ry="46" fill="#0b1422" opacity=".22"/>
-        <path d="M232 215 590 42l378 173v225H232Z" fill="url(#wall)" stroke="#703b39" stroke-width="5"/>
-        <path d="M170 220 590 20l428 200-28 30L590 67 199 250Z" fill="url(#roof)" stroke="#233044" stroke-width="5"/>
-        <path d="M213 234 590 58l389 180" fill="none" stroke="#f4f1e7" stroke-width="14" stroke-linecap="round"/>
-        <path d="M273 86V30h67v27l-35-8v45M904 122V48h60v98" fill="#344257" stroke="#28364a" stroke-width="5"/>
-        <path d="M341 108h30v17h-30m470 44h27v17h-27" fill="#e9edf0"/>
-        <path d="M387 228h115v112H387Z" fill="#f7d997" opacity=".26" filter="url(#glow)"/>
-        <path d="M694 224h125v116H694Z" fill="#f7d997" opacity=".26" filter="url(#glow)"/>
-        <g fill="url(#window)" stroke="#f4d8a2" stroke-width="10">
-          <path d="M382 224h116v108H382Z"/><path d="M702 224h116v108H702Z"/>
-          <path d="M461 94h88v78h-88Z"/><path d="M634 94h88v78h-88Z"/>
-        </g>
-        <g stroke="#9e6348" stroke-width="7">
-          <path d="M440 224v108m-58-54h116M760 224v108m-58-54h116M505 94v78m-44-39h88m85-39v78m-44-39h88"/>
-        </g>
-        <path d="M541 267q59-89 118 0v158H541Z" fill="#613c39" stroke="#e5b16f" stroke-width="9"/>
-        <path d="M558 276q42-62 84 0v149h-84Z" fill="#8d5545"/>
-        <circle cx="624" cy="348" r="5" fill="#f7d58e"/>
-        <path d="M583 251q17-25 34 0t34 0" fill="none" stroke="#41694e" stroke-width="10"/>
-        <circle cx="600" cy="246" r="7" fill="#bd5147"/><circle cx="626" cy="251" r="7" fill="#e6bf69"/>
-        <path d="M350 412h480v15H350Z" fill="#e9edf0"/>
-        <path d="M364 345h-35v67h35m481-67h35v67h-35" fill="#eed8b5"/>
-        <path d="M349 358h18m-18 18h18m-18 18h18m-18 18h18m477-54h18m-18 18h18m-18 18h18m-18 18h18" stroke="#b38a66" stroke-width="5"/>
-        <path d="M510 428h180m-160 0v-37h140v37" fill="#74604e" stroke="#554b44" stroke-width="5"/>
-        <path d="M0 436q170-53 337-2t332 0q177-47 531 4v62H0Z" fill="url(#snow)"/>
-        <g fill="#345443">
-          <path d="M168 411 93 223h39L90 132l55 32 35-100 36 100 55-32-42 91h39l-83 188Z"/>
-          <path d="m1010 413-66-160h34l-36-75 49 27 31-88 30 88 47-27-37 77h33l-68 158Z"/>
-          <path d="m1070 420-39-94h20l-22-45 29 16 19-52 20 52 27-16-21 45h19l-39 94Z"/>
-        </g>
-        <g fill="#f2f5f4">
-          <path d="m96 225 36 5 16-62 17 62 36-5-28 26 11 31-36-20-36 20 12-31Zm-25 103 32 4 13-48 13 48 28-4-22 20 9 27-28-17-28 17 9-27Zm866-73 31 3 13-44 14 44 29-3-22 18 8 24-29-15-28 15 8-24Z"/>
-        </g>
-        <g fill="#fff9e7">
-          <circle cx="115" cy="264" r="5"/><circle cx="168" cy="294" r="4"/><circle cx="245" cy="355" r="5"/>
-          <circle cx="1010" cy="290" r="5"/><circle cx="1070" cy="332" r="4"/><circle cx="935" cy="369" r="5"/>
-        </g>
-        <path d="M250 211Q410 150 590 58q210 104 411 166" fill="none" stroke="#2f4f3e" stroke-width="8"/>
-        <g>
-          <circle cx="286" cy="194" r="9" fill="#ffd56d" class="bulb" style="color:#ffd56d"/>
-          <circle cx="372" cy="157" r="8" fill="#e96d5d" class="bulb" style="color:#e96d5d"/>
-          <circle cx="456" cy="117" r="9" fill="#f7d36f" class="bulb" style="color:#f7d36f"/>
-          <circle cx="544" cy="79" r="8" fill="#8fd3a7" class="bulb" style="color:#8fd3a7"/>
-          <circle cx="635" cy="83" r="9" fill="#e96d5d" class="bulb" style="color:#e96d5d"/>
-          <circle cx="724" cy="124" r="8" fill="#ffd56d" class="bulb" style="color:#ffd56d"/>
-          <circle cx="813" cy="164" r="9" fill="#8fd3a7" class="bulb" style="color:#8fd3a7"/>
-          <circle cx="904" cy="202" r="8" fill="#e96d5d" class="bulb" style="color:#e96d5d"/>
-        </g>
-        <g fill="#fff">
-          <circle cx="129" cy="91" r="3"/><circle cx="326" cy="60" r="2"/><circle cx="860" cy="73" r="3"/><circle cx="1090" cy="104" r="2"/>
-          <circle cx="55" cy="294" r="2"/><circle cx="1146" cy="244" r="3"/><circle cx="1036" cy="174" r="2"/><circle cx="250" cy="109" r="2"/>
-        </g>
-      </svg>
-      <div class="snowbank"></div>
-    </div>
   </main>
   <script>
     const pad = value => String(value).padStart(2, "0");
     function updateCountdown() {
       const now = new Date();
       const newYear = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
-      const remaining = Math.max(0, Math.floor((newYear - now) / 1000));
-      document.getElementById("hours").textContent = String(Math.floor(remaining / 3600)).padStart(3, "0");
-      document.getElementById("minutes").textContent = pad(Math.floor((remaining % 3600) / 60));
-      document.getElementById("seconds").textContent = pad(remaining % 60);
+      const totalSeconds = Math.max(0, Math.floor((newYear - now) / 1000));
+      document.getElementById("hours").textContent = String(Math.floor(totalSeconds / 3600)).padStart(3, "0");
+      document.getElementById("minutes").textContent = pad(Math.floor((totalSeconds % 3600) / 60));
+      document.getElementById("seconds").textContent = pad(totalSeconds % 60);
       document.getElementById("year").textContent = String(newYear.getFullYear());
-      document.getElementById("date").textContent = "До 1 января " + newYear.getFullYear() + " года · по вашему местному времени";
+      document.getElementById("date").textContent = "До 1 січня " + newYear.getFullYear() + " року · за вашим місцевим часом";
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
